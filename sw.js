@@ -1,6 +1,6 @@
 // 동물 퍼즐 service worker: keeps the game playable offline.
 // When you update any file, bump VERSION so iPads pick up the new files.
-const VERSION = 'puzzle-v5';
+const VERSION = 'puzzle-v6';
 const SHELL = ['./', './index.html', './logic.js', './art.js', './manifest.webmanifest', './icons/icon-maskable-512.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
@@ -22,7 +22,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   // The game's own scripts: network first too, so a new page never runs with old logic or pictures.
-  if (url.origin === self.location.origin && url.pathname.endsWith('.js')) {
+  if (url.origin === self.location.origin && (url.pathname.endsWith('.js') || url.pathname.endsWith('.json'))) {
     e.respondWith(fetch(req).then(res => { if (res && res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); } return res; }).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
