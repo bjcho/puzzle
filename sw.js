@@ -1,6 +1,6 @@
 // 동물 퍼즐 service worker: keeps the game playable offline.
 // When you update any file, bump VERSION so iPads pick up the new files.
-const VERSION = 'puzzle-v1';
+const VERSION = 'puzzle-v2';
 const SHELL = ['./', './index.html', './logic.js', './art.js', './manifest.webmanifest', './icons/icon-maskable-512.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
